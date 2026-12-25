@@ -1,0 +1,16 @@
+[Unit]
+Description=MeganStudy Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/meganstudy
+EnvironmentFile=/opt/meganstudy/.env
+ExecStart=/opt/meganstudy/venv/bin/python /opt/meganstudy/main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
